@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natan Donato — Projetos</title>
+    <meta name="description" content="Portfólio de Natan Donato: projetos de desenvolvimento web, dados e automação.">
+    <link rel="stylesheet" href="estilo.css">
+    <script src="js/projetos.js" defer></script>
+</head>
+<body>
+
+    <header class="topo">
+        <div class="conteudo topo-linha">
+            <a class="marca" href="/">natandonato.io</a>
+            <nav aria-label="Seções">
+                <a href="#sobre">Sobre</a>
+                <a href="#destaques">Destaques</a>
+                <a href="#repositorios">Repositórios</a>
+                <a href="https://github.com/ntdonato" rel="noopener">GitHub</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="conteudo">
+
+        <!-- Apresentação: edite o texto à vontade -->
+        <section id="sobre" class="apresentacao">
+            <img class="avatar" src="https://avatars.githubusercontent.com/u/280825857?v=4"
+                 alt="Foto de perfil de Natan Donato" width="112" height="112">
+            <div>
+                <h1>Natan Donato</h1>
+                <p class="subtitulo">Estudante de desenvolvimento, aprendendo construindo projetos reais.</p>
+                <p>Aqui estão os projetos em que venho trabalhando: do HTML puro a sistemas com servidor,
+                   banco de dados e publicação em VPS. Cada projeto tem o código aberto no GitHub.</p>
+                <p class="links">
+                    <a class="botao" href="https://github.com/ntdonato" rel="noopener">Meu GitHub</a>
+                    <a class="botao secundario" href="#repositorios">Ver todos os projetos</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- Projetos em destaque: escolhidos à mão (veja js/projetos.js) -->
+        <section id="destaques">
+            <h2>Destaques</h2>
+            <div class="grade" id="lista-destaques"></div>
+        </section>
+
+        <!-- Repositórios públicos: carregados automaticamente da API do GitHub -->
+        <section id="repositorios">
+            <h2>Repositórios</h2>
+            <p class="suave">Atualizado automaticamente a partir do meu perfil no GitHub.</p>
+            <div class="grade" id="lista-repositorios" aria-live="polite">
+                <p class="suave">Carregando projetos…</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        <div class="conteudo">
+            <p>© <span id="ano">2026</span> Natan Donato · <a href="https://github.com/ntdonato" rel="noopener">github.com/ntdonato</a></p>
+        </div>
+    </footer>
+
+</body>
+</html>
