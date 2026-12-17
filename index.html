@@ -3,63 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Natan Donato — Projetos</title>
-    <meta name="description" content="Portfólio de Natan Donato: projetos de desenvolvimento web, dados e automação.">
-    <link rel="stylesheet" href="estilo.css">
-    <script src="js/projetos.js" defer></script>
+    <title>Natan Donato — Analista de dados</title>
+    <meta name="description" content="Natan Donato, analista de dados: organização de dados, painéis e relatórios.">
+    <link rel="stylesheet" href="/estilo.css?v=2">
 </head>
 <body>
 
     <header class="topo">
-        <div class="conteudo topo-linha">
-            <a class="marca" href="/">natandonato.io</a>
-            <nav aria-label="Seções">
-                <a href="#sobre">Sobre</a>
-                <a href="#destaques">Destaques</a>
-                <a href="#repositorios">Repositórios</a>
-                <a href="https://github.com/ntdonato" rel="noopener">GitHub</a>
+        <div class="conteudo">
+            <a class="marca" href="/">Natan Donato</a>
+            <nav aria-label="Principal">
+                <a href="/blog/">Blog</a>
+                <a href="/contato/">Contato</a>
+                <a href="https://www.linkedin.com/in/natandonato/" rel="noopener">LinkedIn</a>
             </nav>
         </div>
     </header>
 
-    <main class="conteudo">
+    <main class="conteudo inicio">
+        <img class="avatar" src="https://avatars.githubusercontent.com/u/280825857?v=4"
+             alt="Foto de Natan Donato" width="88" height="88">
+        <h1>Natan Donato</h1>
+        <p class="papel">Analista de dados</p>
+        <p class="frase">Ajudo pessoas e empresas a organizar seus dados e transformá-los em respostas claras,
+           com planilhas, painéis e relatórios.</p>
+        <div class="acoes">
+            <a class="botao" href="/contato/">Entre em contato</a>
+            <a class="botao contorno" href="https://www.linkedin.com/in/natandonato/" rel="noopener">LinkedIn</a>
+        </div>
 
-        <!-- Apresentação: edite o texto à vontade -->
-        <section id="sobre" class="apresentacao">
-            <img class="avatar" src="https://avatars.githubusercontent.com/u/280825857?v=4"
-                 alt="Foto de perfil de Natan Donato" width="112" height="112">
-            <div>
-                <h1>Natan Donato</h1>
-                <p class="subtitulo">Estudante de desenvolvimento, aprendendo construindo projetos reais.</p>
-                <p>Aqui estão os projetos em que venho trabalhando: do HTML puro a sistemas com servidor,
-                   banco de dados e publicação em VPS. Cada projeto tem o código aberto no GitHub.</p>
-                <p class="links">
-                    <a class="botao" href="https://github.com/ntdonato" rel="noopener">Meu GitHub</a>
-                    <a class="botao secundario" href="#repositorios">Ver todos os projetos</a>
-                </p>
+        <section class="projeto" aria-labelledby="titulo-raio-x">
+            <p class="projeto-rotulo">Projeto</p>
+            <h2 id="titulo-raio-x">Raio-X de Parobé</h2>
+            <p>Painel com os dados públicos da cidade (população, economia, contas da Prefeitura, compras,
+               saúde, clima e educação), atualizado toda semana, com previsões e a margem de erro de cada uma.</p>
+            <div class="acoes">
+                <a class="botao" href="/parobe/">Raio-X</a>
+                <a class="botao contorno" href="/parobe/revista/?imprimir=1" target="_blank" rel="noopener">Gerar revista em PDF</a>
             </div>
         </section>
-
-        <!-- Projetos em destaque: escolhidos à mão (veja js/projetos.js) -->
-        <section id="destaques">
-            <h2>Destaques</h2>
-            <div class="grade" id="lista-destaques"></div>
-        </section>
-
-        <!-- Repositórios públicos: carregados automaticamente da API do GitHub -->
-        <section id="repositorios">
-            <h2>Repositórios</h2>
-            <p class="suave">Atualizado automaticamente a partir do meu perfil no GitHub.</p>
-            <div class="grade" id="lista-repositorios" aria-live="polite">
-                <p class="suave">Carregando projetos…</p>
-            </div>
-        </section>
-
     </main>
 
     <footer class="rodape">
         <div class="conteudo">
-            <p>© <span id="ano">2026</span> Natan Donato · <a href="https://github.com/ntdonato" rel="noopener">github.com/ntdonato</a></p>
+            <span>© 2026 Natan Donato</span>
+            <nav aria-label="Rodapé">
+                <a href="https://www.linkedin.com/in/natandonato/" rel="noopener">LinkedIn</a>
+                <a href="https://github.com/ntdonato" rel="noopener">GitHub</a>
+                <a href="/privacidade/">Privacidade</a>
+            </nav>
         </div>
     </footer>
 

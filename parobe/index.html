@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raio-X de Parobé — painel de dados da cidade</title>
+    <meta name="description" content="Painel com dados públicos de Parobé/RS: população, economia, finanças da Prefeitura, compras públicas, saúde, dengue, clima e educação, com previsões e margem de erro.">
+    <link rel="stylesheet" href="base.css?v=2">
+    <link rel="stylesheet" href="parobe.css?v=2">
+    <script type="module" src="js/painel.js"></script>
+</head>
+<body class="parobe">
+
+    <header class="topo">
+        <div class="conteudo topo-linha">
+            <a class="marca" href="/">Natan Donato</a>
+            <nav aria-label="Principal">
+                <a href="/blog/">Blog</a>
+                <a href="/contato/">Contato</a>
+                <a href="https://www.linkedin.com/in/natandonato/" rel="noopener">LinkedIn</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="heroi">
+        <div class="conteudo heroi-linha">
+            <div>
+                <p class="sobretitulo">Painel de dados públicos</p>
+                <h1>Raio-X de Parobé</h1>
+                <p class="heroi-texto">Dados oficiais de Parobé/RS reunidos num só lugar: população, economia, contas da Prefeitura,
+                    compras, saúde, clima e educação. Atualizado toda semana, com previsões e a margem de erro de cada uma.</p>
+                <p class="heroi-meta" id="atualizado">Carregando dados…</p>
+            </div>
+            <div class="heroi-acoes">
+                <a class="botao botao-grande" id="gerar-pdf" href="revista/?imprimir=1" target="_blank" rel="noopener">
+                    Gerar revista em PDF
+                </a>
+                <span class="heroi-dica">Edição em formato de revista, com os dados mais recentes.</span>
+            </div>
+        </div>
+    </section>
+
+    <nav class="abas" aria-label="Temas do painel">
+        <div class="conteudo abas-linha" id="abas"></div>
+    </nav>
+
+    <main class="conteudo" id="painel" aria-live="polite">
+        <section id="resumo" class="resumo">
+            <h2 class="visualmente-oculto">Resumo</h2>
+            <div class="alertas" id="alertas"></div>
+            <div class="indicadores" id="indicadores"></div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="conteudo rodape-parobe">
+            <div id="metodologia"></div>
+            <p>© <span id="ano">2026</span> Natan Donato ·
+                <a href="/contato/">Contato</a> · <a href="/privacidade/">Privacidade</a></p>
+        </div>
+    </footer>
+
+</body>
+</html>

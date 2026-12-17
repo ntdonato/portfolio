@@ -1,0 +1,170 @@
+/* ===== Raio-X de Parobé: edição em formato de revista (A4) ===== */
+
+/* A revista é sempre clara, inclusive com o sistema no modo escuro (é feita para papel e PDF). */
+html:has(body.revista) { color-scheme: light; }
+.parobe.revista {
+    --cor-fundo: #f4f6fb; --cor-cartao: #ffffff; --cor-texto: #1d2433; --cor-suave: #5b6478; --cor-borda: #d5dae5;
+    --cor-primaria: #2f5bd3; --cor-primaria-escura: #2448ab;
+    --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --neutra: #9aa1ad;
+    --faixa: rgba(37, 125, 224, 0.14); --div-acima: #257de0; --div-abaixo: #ec4647;
+    --texto-sobe: #006c10; --texto-desce: #b42318; --grade: #e7e9ef; --eixo: #c2c7d2;
+    --tinta: #1d2433; --tinta2: #5b6478;
+    --marinho: #10224d;
+    --serifa: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+    background: #d9dde6;
+    color: var(--cor-texto);
+}
+
+/* ---------- Barra de impressão (só na tela) ---------- */
+.barra-impressao {
+    position: sticky; top: 0; z-index: 3;
+    display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between;
+    padding: 12px 24px;
+    background: #fff;
+    border-bottom: 1px solid var(--cor-borda);
+    font-size: 0.92rem;
+}
+.barra-impressao span { display: block; color: var(--cor-suave); }
+.barra-acoes { display: flex; gap: 10px; }
+.barra-impressao button { border: 0; cursor: pointer; font: inherit; }
+.barra-impressao button:disabled { opacity: 0.5; cursor: wait; }
+
+/* ---------- Folhas ---------- */
+.pagina {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 24px auto;
+    padding: 16mm 16mm 18mm;
+    background: #fff;
+    box-shadow: 0 4px 24px rgba(16, 34, 77, 0.18);
+    position: relative;
+}
+
+.chamada {
+    margin: 0 0 3mm;
+    font: 700 8.5pt/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cor-primaria);
+}
+
+/* ---------- Capa ---------- */
+.capa {
+    display: flex; flex-direction: column;
+    height: 297mm; padding: 14mm 16mm 12mm;
+    background: var(--marinho);
+    color: #fff;
+    overflow: hidden;
+}
+.capa-topo {
+    display: flex; justify-content: space-between;
+    padding-bottom: 4mm; border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    font: 700 9pt/1 system-ui, sans-serif; letter-spacing: 0.18em; text-transform: uppercase; color: #c9d7f7;
+}
+.capa-titulo { margin-top: 22mm; }
+.capa-sobre { margin: 0; font: italic 15pt/1.3 var(--serifa); color: #c9d7f7; }
+.capa h1 {
+    margin: 2mm 0 0;
+    font: 700 98pt/0.92 var(--serifa);
+    letter-spacing: -0.035em;
+    color: #fff;
+}
+.capa-sub { margin: 5mm 0 0; font: 11pt/1.4 system-ui, sans-serif; color: #c9d7f7; letter-spacing: 0.02em; }
+.capa-chamadas { list-style: none; margin: 18mm 0 0; padding: 0; display: grid; gap: 5mm; max-width: 125mm; }
+.capa-chamadas li { border-left: 3px solid #7aa7ff; padding-left: 4mm; }
+.capa-tema { display: block; font: 700 8pt/1.2 system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #9ec0ff; }
+.capa-texto { display: block; margin-top: 1mm; font: 600 16pt/1.2 var(--serifa); color: #fff; }
+.capa-rodape { margin-top: auto; }
+.capa-faixa { display: block; width: 100%; height: 52mm; }
+.capa-faixa .acima { fill: #7aa7ff; }
+.capa-faixa .abaixo { fill: #ff8a7a; }
+.capa-rodape p { margin: 2mm 0 0; font: 8pt/1.35 system-ui, sans-serif; color: #9fb2da; }
+
+/* ---------- Abertura ---------- */
+.abertura-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; }
+.sumario { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+.sumario li { counter-increment: s; display: grid; grid-template-columns: 9mm 1fr; padding: 1.6mm 0; border-bottom: 1px solid var(--cor-borda); }
+.sumario li::before { content: counter(s, decimal-leading-zero); grid-row: span 2; font: 700 15pt/1 var(--serifa); color: var(--cor-primaria); }
+.sumario-tema { font: 700 7.5pt/1.3 system-ui, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cor-suave); }
+.sumario-titulo { font: 12pt/1.25 var(--serifa); }
+.carta h2 { margin: 0 0 3mm; font: 700 20pt/1.1 var(--serifa); }
+.carta p { margin: 0 0 2.5mm; font: 10pt/1.45 var(--serifa); }
+.carta .assinatura { font: italic 9.5pt/1.4 var(--serifa); color: var(--cor-suave); }
+
+.faixa-titulo {
+    margin: 6mm 0 3mm; padding-top: 2.5mm;
+    border-top: 2px solid var(--cor-texto);
+    font: 700 15pt/1.1 var(--serifa);
+}
+.numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm 6mm; }
+.numero { display: flex; flex-direction: column; padding-bottom: 2mm; border-bottom: 1px solid var(--cor-borda); }
+.numero strong { font: 700 18pt/1.1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: -0.01em; }
+.numero span { font: 9pt/1.3 system-ui, sans-serif; margin-top: 1mm; }
+.numero small { font: 8pt/1.3 system-ui, sans-serif; color: var(--cor-suave); }
+.alertas-revista { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6mm; font: 8.8pt/1.35 system-ui, sans-serif; }
+.alertas-revista li { display: flex; gap: 3mm; align-items: baseline; }
+.alertas-revista .alerta-verde { --nivel: var(--bom); }
+.alertas-revista .alerta-amarelo { --nivel: var(--atencao); }
+.alertas-revista .alerta-vermelho { --nivel: var(--critico); }
+.alertas-revista .alerta-icone { color: var(--nivel); }
+
+/* ---------- Matérias ---------- */
+.materia-cab { border-bottom: 1px solid var(--cor-texto); padding-bottom: 4mm; margin-bottom: 5mm; }
+.materia-cab h2 { margin: 0; font: 700 28pt/1.05 var(--serifa); letter-spacing: -0.015em; }
+.linha-fina { margin: 3mm 0 0; font: italic 13pt/1.35 var(--serifa); color: var(--cor-suave); }
+
+.materia-corpo { display: grid; grid-template-columns: 1fr 48mm; gap: 8mm; align-items: start; }
+.materia-texto { column-count: 2; column-gap: 7mm; font: 10pt/1.5 var(--serifa); }
+.metodologia .materia-texto { column-count: 2; }
+.materia-texto p { margin: 0 0 2.6mm; }
+.materia > .materia-corpo .materia-texto p:first-child::first-letter {
+    float: left; margin: 1mm 2mm 0 0;
+    font: 700 34pt/0.8 var(--serifa); color: var(--cor-primaria);
+}
+.olho { border-top: 3px solid var(--cor-primaria); padding-top: 3mm; }
+.olho strong { display: block; font: 700 30pt/1 var(--serifa); color: var(--cor-primaria); letter-spacing: -0.02em; }
+.olho span { display: block; margin-top: 2mm; font: italic 11pt/1.35 var(--serifa); color: var(--cor-texto); }
+
+.materia-graficos { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 6mm; margin-top: 5mm; }
+/* Número ímpar de gráficos: o último ocupa a largura toda, sem buraco ao lado. */
+.materia-graficos > .grafico:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.revista .grafico { border: 0; border-top: 1px solid var(--cor-borda); border-radius: 0; padding: 3mm 0 0; break-inside: avoid; }
+.revista .grafico-cab h3 { font: 700 10.5pt/1.25 system-ui, sans-serif; }
+.revista .grafico-sub { font-size: 8.5pt; }
+.revista .grafico-fonte { font-size: 7.5pt; }
+.revista .legenda { font-size: 8pt; }
+.revista .grafico-tabela, .revista .dica { display: none; }
+.revista .grafico-largo .tabela-rolagem { max-height: none; overflow: visible; }
+.revista .tabela-dados { font: 8.5pt/1.35 system-ui, sans-serif; }
+.revista .tabela-dados .objeto { min-width: 0; }
+.revista .grafico-medidores .medidor { margin-top: 10mm; }
+.notas-secoes p { margin: 0 0 1.6mm; }
+.materia-notas { margin-top: 4mm; padding-top: 3mm; border-top: 1px solid var(--cor-borda); font: 8pt/1.45 system-ui, sans-serif; color: var(--cor-suave); }
+
+/* ---------- Impressão ---------- */
+@page { size: A4; margin: 15mm 16mm 16mm; }
+@page :first { margin: 0; }
+@page {
+    @bottom-center { content: counter(page); font: 8pt system-ui, sans-serif; color: #5b6478; }
+    @top-left { content: "Raio-X de Parobé"; font: 700 7.5pt system-ui, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #5b6478; }
+}
+@page :first {
+    @bottom-center { content: none; }
+    @top-left { content: none; }
+}
+
+@media print {
+    .parobe.revista { background: #fff; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .barra-impressao { display: none; }
+    .pagina { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; break-before: page; }
+    .capa { width: 210mm; height: 297mm; padding: 14mm 16mm 12mm; break-before: auto; }
+    .materia-cab, .olho, .numero, .sumario li, .alertas-revista li, .tabela-dados tr { break-inside: avoid; }
+    .materia-cab h2, .faixa-titulo { break-after: avoid; }
+}
+
+/* No celular a folha continua A4 (rola de lado): a prévia é o que sai no PDF. */
+@media screen and (max-width: 840px) {
+    .barra-impressao { position: static; }
+    #revista { overflow-x: auto; }
+}

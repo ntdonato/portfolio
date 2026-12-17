@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato — Natan Donato</title>
+    <meta name="description" content="Conte qual é a sua necessidade em análise de dados.">
+    <link rel="stylesheet" href="/estilo.css?v=2">
+</head>
+<body>
+
+    <header class="topo">
+        <div class="conteudo">
+            <a class="marca" href="/">Natan Donato</a>
+            <nav aria-label="Principal">
+                <a href="/blog/">Blog</a>
+                <a href="/contato/" aria-current="page">Contato</a>
+                <a href="https://www.linkedin.com/in/natandonato/" rel="noopener">LinkedIn</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="conteudo pagina">
+        <h1>Entre em contato</h1>
+        <p class="intro">Conte rapidamente o que você precisa. Respondo em até 2 dias úteis.</p>
+
+        <form action="/contato/enviar" method="post">
+            <div class="campo">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" name="nome" autocomplete="name" required minlength="2" maxlength="120">
+            </div>
+
+            <div class="campo">
+                <label for="contato">E-mail ou WhatsApp</label>
+                <input type="text" id="contato" name="contato" autocomplete="email" required minlength="5" maxlength="120">
+            </div>
+
+            <div class="campo">
+                <label for="necessidade">Qual é a sua necessidade?</label>
+                <textarea id="necessidade" name="necessidade" rows="6" required minlength="10" maxlength="2000"
+                    aria-describedby="dica-necessidade"></textarea>
+                <span class="dica" id="dica-necessidade">Ex.: organizar planilhas de vendas, montar um painel, automatizar um relatório.
+                    Não envie dados sensíveis por aqui.</span>
+            </div>
+
+            <!-- Armadilha para robôs: pessoas não veem nem preenchem este campo -->
+            <div class="armadilha" aria-hidden="true">
+                <label for="site">Não preencha</label>
+                <input type="text" id="site" name="site" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="consentimento">
+                <input type="checkbox" id="consentimento" name="consentimento" value="sim" required>
+                <label for="consentimento">Concordo com o uso destes dados apenas para responder ao meu contato
+                    (<a href="/privacidade/">política de privacidade</a>).</label>
+            </div>
+
+            <button type="submit" class="botao">Enviar mensagem</button>
+        </form>
+    </main>
+
+    <footer class="rodape">
+        <div class="conteudo">
+            <span>© 2026 Natan Donato</span>
+            <nav aria-label="Rodapé">
+                <a href="https://www.linkedin.com/in/natandonato/" rel="noopener">LinkedIn</a>
+                <a href="https://github.com/ntdonato" rel="noopener">GitHub</a>
+                <a href="/privacidade/">Privacidade</a>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+</html>
